@@ -1,3 +1,4 @@
+import { expertCases } from './expert-cases.js'
 import {
   bus,
   busTarget,
@@ -106,6 +107,7 @@ export const records = [
       '上排放倒读的总线、正读的夜灯。下排放倒读的显存、倒读的回铃。检测后，点屏幕外右下方的绿色电源灯。',
     ],
   },
+  ...expertCases,
 ]
 export const devices = ['台灯', '喂食器', '门铃', '键盘']
 export const two = (n) => String(n).padStart(2, '0')

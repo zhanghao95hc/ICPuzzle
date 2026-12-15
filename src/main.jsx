@@ -1,12 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
-import { SAVE, levels, letters, emptyGame, restore, revise } from './model.js'
+import { SAVE, levels, letters, emptyGame, restore, revise, split, unlocked, complete } from './model.js'
 import { records, two, feedback, devices } from './cases.js'
 import { sound } from './audio.js'
 import { boards } from './boards.jsx'
+import { expertBoards } from './expert-boards.jsx'
 import { Icon } from './parts.jsx'
 import { Armed, Layer } from './overlays.jsx'
 import './style.css'
+import './expert.css'
+
+const allBoards = [...boards, ...expertBoards]
 
 function loadGame() {
   try {
@@ -69,12 +73,14 @@ function App() {
   const [purr, setPurr] = useState(0)
   const pending = useRef(null)
   const talkIndex = useRef(0)
-  const { current: n, mute, cleared, armed, off } = game
+  const { current: n, mute, armed, off } = game
   const h = game.history[n],
     value = h.at(-1)
   const level = levels[n],
     page = records[n],
-    Board = boards[n]
+    Board = allBoards[n]
+  const advanced = n >= split
+  const resume = Math.min(split + game.advanced, levels.length - 1)
   const play = (cue) => sound(cue, mute)
 
   useEffect(() => {
@@ -99,7 +105,7 @@ function App() {
     play(kind === 'hints' ? 'hint' : 'click')
   }
   function go(i) {
-    if (i > cleared) return
+    if (!unlocked(game, i)) return
     play('key')
     setLayer(null)
     setGame({ ...game, current: i, armed: false, off: false })
@@ -111,11 +117,13 @@ function App() {
     const next = level.move(value, action)
     if (next === value) {
       if (n === 3) setStatus('已翻 4 格 · 先取消一格')
+      if (level.blocked) setStatus(level.blocked)
       return
     }
     play('key')
     setGame(revise(game, next))
-    if (n === 0) {
+    if (advanced) setStatus(level.status(next, action))
+    else if (n === 0) {
       setLast({ i: action, stamp: performance.now() })
       setStatus(letters[action] + ' · 翻转 ' + (action + 1) + ' 和 ' + (((action + 1) % 4) + 1) + ' 号灯')
     } else if (n === 1) setStatus('时钟 ' + two(action + 1) + ' → ' + next[action])
@@ -150,13 +158,13 @@ function App() {
         setTesting(false)
         play(ok ? 'win' : 'fail')
         if (!ok) {
-          setStatus(feedback(n, value))
+          setStatus(advanced ? level.fail(value) : feedback(n, value))
           if (!n) setLayer('probe')
         } else if (n === 4) {
           setStatus('')
           setGame((g) => ({ ...g, armed: true }))
         } else {
-          setGame((g) => ({ ...g, cleared: Math.max(g.cleared, n + 1) }))
+          setGame((g) => complete(g, n))
           setStatus('检测通过')
           setLayer('win')
         }
@@ -228,6 +236,9 @@ function App() {
           <div className="rested">
             <Icon name="chip" />
             <h1>晚安，工号 001。</h1>
+            <button className="textlink" onClick={() => go(resume)}>
+              进阶篇 · 早餐机 <Icon name="right" />
+            </button>
             <button className="textlink" onClick={() => open('archive')}>
               <Icon name="folder" /> 查看档案
             </button>
@@ -237,7 +248,16 @@ function App() {
         ) : (
           <>
             <div className="intro">
-              <div className="counter">{two(n + 1)} / 05</div>
+              <div className="counter">
+                {two(n + 1)} / {two(levels.length)}
+                {advanced ? (
+                  <span className="topic">{page.topic}</span>
+                ) : (
+                  <button className="quick" disabled={testing} onClick={() => go(resume)}>
+                    进阶篇 <Icon name="right" />
+                  </button>
+                )}
+              </div>
               <button className="manualBtn" onClick={() => open('manual')} disabled={testing}>
                 <Icon name="manual" />
                 值班手册

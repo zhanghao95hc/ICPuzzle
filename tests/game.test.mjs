@@ -20,7 +20,8 @@ const binary = (n, len) => n.toString(2).padStart(len, '0')
 const permutations = (xs) =>
   xs.length ? xs.flatMap((x) => permutations(xs.filter((y) => x !== y)).map((p) => [x, ...p])) : [[]]
 
-test('All five initial states are valid and unsolved', () => {
+test('All ten initial states are valid and unsolved', () => {
+  assert.equal(levels.length, 10)
   for (const l of levels) {
     assert.ok(l.valid(l.start))
     assert.equal(l.pass(l.start), false)

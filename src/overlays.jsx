@@ -1,7 +1,7 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Chip, Icon } from './parts.jsx'
 import { records, two } from './cases.js'
-import { names, tapes, probe, unskew } from './model.js'
+import { names, tapes, probe, unskew, split, progress, unlocked } from './model.js'
 
 function Picture({ value }) {
   return (
@@ -29,6 +29,7 @@ export function Armed({ back }) {
 
 export function Layer({ kind, game, value, close, show, go, reveal, resetAll, canSave }) {
   const dialog = useRef()
+  const [expert, setExpert] = useState(game.current >= split)
   const n = game.current,
     page = records[n],
     count = game.hints[n]
@@ -45,6 +46,7 @@ export function Layer({ kind, game, value, close, show, go, reveal, resetAll, ca
     probe: '这一拍发生了什么？',
     win: page.stamp,
     end: '交班完成',
+    ticket: '早餐领取凭证',
   }
   return (
     <dialog
@@ -72,6 +74,7 @@ export function Layer({ kind, game, value, close, show, go, reveal, resetAll, ca
                     win: 'check',
                     reset: 'reset',
                     probe: 'chip',
+                    ticket: 'chip',
                   }[kind]
                 }
               />
@@ -138,27 +141,56 @@ export function Layer({ kind, game, value, close, show, go, reveal, resetAll, ca
         )}
         {kind === 'archive' && (
           <>
+            <div className="chapters">
+              <button aria-pressed={!expert} onClick={() => setExpert(false)}>
+                夜班篇{' '}
+                <small>
+                  {game.cleared} / {split}
+                </small>
+              </button>
+              <button aria-pressed={expert} onClick={() => setExpert(true)}>
+                进阶篇{' '}
+                <small>
+                  {game.advanced} / {records.length - split}
+                </small>
+              </button>
+            </div>
             <div className="catalog">
-              {records.map((r, i) => (
-                <button key={i} disabled={i > game.cleared} aria-current={i === n} onClick={() => go(i)}>
-                  <b>{two(i + 1)}</b>
-                  <span>{i <= game.cleared ? r.title : '尚未解锁'}</span>
-                  {game.cleared > i && i < 4 ? (
-                    <em>
-                      {names[i]} {tapes[i]}
-                    </em>
-                  ) : i === n ? (
-                    <em>当前</em>
-                  ) : null}
-                  <Icon name={i > game.cleared ? 'lock' : i < game.cleared ? 'check' : 'right'} />
-                </button>
-              ))}
+              {records.map(
+                (r, i) =>
+                  i >= split === expert && (
+                    <button
+                      key={i}
+                      disabled={!unlocked(game, i)}
+                      aria-current={i === n}
+                      onClick={() => go(i)}
+                    >
+                      <b>{two(i + 1)}</b>
+                      <span>{unlocked(game, i) || expert ? r.title : '尚未解锁'}</span>
+                      {expert ? (
+                        <em>{r.topic.split(' · ')[0]}</em>
+                      ) : game.cleared > i && i < 4 ? (
+                        <em>
+                          {names[i]} {tapes[i]}
+                        </em>
+                      ) : i === n ? (
+                        <em>当前</em>
+                      ) : null}
+                      <Icon name={!unlocked(game, i) ? 'lock' : i < progress(game, i) ? 'check' : 'right'} />
+                    </button>
+                  ),
+              )}
             </div>
             <div className="archiveFoot">
               <span>{canSave ? '本机自动存档' : '仅本次有效，浏览器禁用了存储'}</span>
-              {game.cleared === 5 && (
+              {!expert && game.cleared === split && (
                 <button className="textlink" onClick={() => show('end')}>
                   回看结局
+                </button>
+              )}
+              {expert && game.advanced === records.length - split && (
+                <button className="textlink" onClick={() => show('ticket')}>
+                  回看餐券
                 </button>
               )}
               <button className="textlink" onClick={() => show('reset')}>
@@ -169,7 +201,7 @@ export function Layer({ kind, game, value, close, show, go, reveal, resetAll, ca
         )}
         {kind === 'reset' && (
           <>
-            <p>这会清除五关的进度、接线和已查看的提示，回到第一关。</p>
+            <p>这会清除夜班篇和进阶篇全部十关的进度、接线和已查看的提示，回到第一关。</p>
             <div className="actions">
               <button onClick={() => show('archive')}>取消</button>
               <button className="primary" onClick={resetAll}>
@@ -190,12 +222,44 @@ export function Layer({ kind, game, value, close, show, go, reveal, resetAll, ca
             <div className="receipt">
               <Icon name="folder" />
               {page.receipt}
-              <b>{tapes[n]}</b>
+              <b>{page.result ?? tapes[n]}</b>
             </div>
             <div className="actions">
               <button onClick={close}>回看电路</button>
-              <button className="primary" onClick={() => go(n + 1)}>
-                下一关 <Icon name="arrow" />
+              {n === records.length - 1 ? (
+                <button className="primary" onClick={() => show('ticket')}>
+                  领取早餐 <Icon name="check" />
+                </button>
+              ) : (
+                <button className="primary" onClick={() => go(n + 1)}>
+                  下一关 <Icon name="arrow" />
+                </button>
+              )}
+            </div>
+          </>
+        )}
+        {kind === 'ticket' && (
+          <>
+            <div className="ending">
+              <Chip mood="happy" />
+              <div>
+                <p className="gold">猫员 001　·　代办人 橘子</p>
+                <p>品种　会在键盘上睡着的大型猫</p>
+                <p className="message">
+                  小鱼干一份，给橘子。
+                  <br />
+                  热豆浆和葱油饼，给你。
+                </p>
+                <p>备注　「饼切两半。我闻闻就好。」</p>
+              </div>
+            </div>
+            <div className="actions">
+              <button onClick={() => show('archive')}>
+                <Icon name="folder" />
+                档案
+              </button>
+              <button className="primary" onClick={close}>
+                一起吃
               </button>
             </div>
           </>

@@ -40,7 +40,7 @@ try {
       const overflow = await page.evaluate(() =>
         [
           ...document.querySelectorAll(
-            '.intro,footer,.terminal,.readout,.glass,.board,.sheet,.tools,.busRow,header,.cells,.rack,.checkPanel',
+            '.intro,footer,.terminal,.readout,.glass,.board,.sheet,.tools,.busRow,header,.cells,.rack,.checkPanel,.lab,.slackRow,.labStep,.patchLine,.encRow,.logLine,.probeRow,.marchGrid,.senses,.prober',
           ),
         ].flatMap((el) =>
           el.scrollWidth > el.clientWidth + 3 || el.scrollHeight > el.clientHeight + 4
@@ -55,12 +55,21 @@ try {
       if (win) await btn('下一关').waitFor()
       else await btn('运行检测').waitFor()
     }
+    const manual = async (n) => {
+      await click('值班手册')
+      assert.equal(await page.locator('dialog li').count(), 3)
+      await snap('manual' + n)
+      const dialog = page.getByRole('dialog')
+      assert.ok(await dialog.evaluate((el) => el.scrollHeight <= el.clientHeight + 1), 'manual ' + n)
+      await click('回到电路')
+    }
     const next = async (n) => {
       await run(true)
       await snap('solved' + n)
       await click('下一关')
       await page.locator('.board' + n).waitFor()
       await snap('case' + (n + 1))
+      if (n >= 6) await manual(n + 1)
     }
     await page.goto(new URL('../硅基夜班.html', import.meta.url).href)
     await btn('运行检测').waitFor()
@@ -71,6 +80,75 @@ try {
     await snap('archive')
     assert.equal(await page.locator('dialog button:disabled').count(), 4)
     await click('关闭')
+    await click('进阶篇')
+    await page.getByRole('heading', { name: '多余的那扇门' }).waitFor()
+    await snap('case6')
+    await manual(6)
+    await run(false)
+    assert.match(await status(), /仍有 6 处冒险/)
+    await click('补丁 P A')
+    await click('撤销')
+    for (const key of ['P A', 'P A', 'P D', 'P D', 'Q A', 'Q A', 'Q B', 'Q C', 'Q C'])
+      await click('补丁 ' + key)
+    await next(6)
+    await page.reload()
+    await click('档案')
+    await snap('expertArchive')
+    await click('夜班篇 0 / 5')
+    assert.equal(await page.locator('dialog button:disabled').count(), 4)
+    await click('关闭')
+    await run(false)
+    assert.match(await status(), /违例/)
+    for (const k of ['B', 'B', 'B', 'B', 'C', 'C']) await click('时钟 ' + k + '增加')
+    await click('延迟 A → B')
+    await click('延迟 A → C')
+    await click('延迟 C → A')
+    assert.match(await status(), /最多两枚/)
+    await next(7)
+    await run(false)
+    assert.match(await status(), /余量不足/)
+    for (const key of ['均衡增加', '字线减少', '微调减少']) for (let i = 0; i < 4; i++) await click(key)
+    await snap('window')
+    await next(8)
+    await run(false)
+    assert.match(await status(), /漏检/)
+    for (const key of ['1 轮方向', '2 轮方向', '1 轮前读', '1 轮后读', '2 轮前读', '4 轮前读'])
+      await click('第 ' + key)
+    await click('第 3 轮后读')
+    assert.match(await status(), /读预算用完/)
+    await click('5↓ → 2 清零 2前 @2')
+    assert.match(await page.locator('.labNote').innerText(), /地址 2 · 期望 1，读到 0/)
+    await snap('firstFault')
+    await next(9)
+    await run(false)
+    assert.match(await status(), /跨域/)
+    await click('前一指针')
+    assert.match(await page.locator('.traceRead').innerText(), /1111\s*\+1\s*0000/)
+    await click('后一指针')
+    for (const key of [
+      '3 权值 8',
+      '3 权值 2',
+      '3 权值 1',
+      '2 权值 4',
+      '2 权值 8',
+      '1 权值 4',
+      '0 权值 1',
+      '0 权值 4',
+      '0 权值 8',
+      '2 反相',
+      '0 反相',
+    ])
+      await click('G' + key)
+    await click('运行检测')
+    await click('领取早餐')
+    await snap('ticket')
+    await click('一起吃')
+    await click('档案')
+    await click('回看餐券')
+    await click('一起吃')
+    await click('档案')
+    await click('夜班篇 0 / 5')
+    await click('01 熄灯之后')
     await click('静音')
     await click('开启声音')
     if (width > 500) {
@@ -155,7 +233,7 @@ try {
     console.log(
       width,
       height,
-      'PASS file, archive, sound, manual, hint, undo, reload, all five boards, signoff, replay and reset',
+      'PASS offline file, both chapters, sound, manual, hint, undo, reload, ten boards, both endings, replay and reset',
     )
     await page.close()
   }

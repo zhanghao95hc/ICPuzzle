@@ -1,3 +1,5 @@
+import { expertLevels } from './expert.js'
+
 // A test clocks a copy of the registers so measuring never edits a draft.
 export const letters = 'ABCD'
 export const dataLine = '001011001010'
@@ -81,7 +83,7 @@ export function connect(order) {
 }
 
 const matches = (read, targets) => read.every((s, i) => s === targets[i])
-export const levels = [
+const nightLevels = [
   {
     start: '1110',
     valid: (s) => typeof s === 'string' && /^[01]{4}$/.test(s) && [...s].filter(Number).length % 2 === 1,
@@ -127,12 +129,21 @@ export const levels = [
     pass: (s) => matches(connect(s).read, sleepTargets),
   },
 ]
+export const split = nightLevels.length
+export const levels = [...nightLevels, ...expertLevels]
+export const progress = (game, i) => (i < split ? game.cleared : split + game.advanced)
+export const unlocked = (game, i) => validIndex(i, levels.length) && i <= progress(game, i)
+export const complete = (game, i) =>
+  i < split
+    ? { ...game, cleared: Math.max(game.cleared, i + 1) }
+    : { ...game, advanced: Math.max(game.advanced, i - split + 1) }
 export const SAVE = 'silicon.night.v1'
 export const emptyGame = () => ({
   current: 0,
   cleared: 0,
+  advanced: 0,
   history: levels.map((l) => [l.start]),
-  hints: [0, 0, 0, 0, 0],
+  hints: levels.map(() => 0),
   mute: false,
   armed: false,
   off: false,
@@ -142,9 +153,10 @@ export function restore(raw) {
   const clean = emptyGame()
   try {
     const saved = JSON.parse(raw)
-    if (!saved || !validIndex(saved.cleared, 6)) return clean
+    if (!saved || !validIndex(saved.cleared, split + 1)) return clean
     clean.cleared = saved.cleared
-    clean.current = validIndex(saved.current, 5) ? Math.min(saved.current, clean.cleared) : 0
+    if (validIndex(saved.advanced, expertLevels.length + 1)) clean.advanced = saved.advanced
+    clean.current = unlocked(clean, saved.current) ? saved.current : 0
     clean.mute = !!saved.mute
     levels.forEach((l, i) => {
       const h = saved.history?.[i]

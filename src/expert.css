@@ -1,0 +1,672 @@
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.topic,
+.quick {
+  font-size: 2.4rem;
+  letter-spacing: 0;
+  color: var(--gold);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 1.8rem;
+  border-left: 0.2rem solid var(--line);
+  gap: 0.2rem;
+}
+.quick .icon {
+  width: 1.8rem;
+}
+.chapters {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1.2rem;
+}
+.chapters button {
+  flex: 1;
+  padding: 1.1rem 0;
+  border-bottom: 0.24rem solid var(--line);
+  font-size: 2.9rem;
+  color: var(--quiet);
+}
+.chapters button[aria-pressed='true'] {
+  color: var(--mint);
+  border-color: currentColor;
+  background: #133737;
+}
+.chapters small {
+  font-size: 2.3rem;
+}
+.archive .sheetHead {
+  margin-bottom: 1rem;
+}
+.archive .catalog button {
+  padding-block: 1.1rem;
+}
+.archive .catalog button:disabled em {
+  color: inherit;
+}
+.lab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 4.5rem;
+  font-size: 2.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.lab label,
+.lab .axes,
+.labNote {
+  color: var(--quiet);
+  font-size: 2.45rem;
+}
+.lab .axes,
+.lab label {
+  white-space: nowrap;
+}
+.labNote {
+  text-align: center;
+  display: block;
+  line-height: 1.2;
+}
+.lab .tapBit,
+.pinFocus,
+.labStep button,
+.prober button {
+  height: 100%;
+  background: #11373b;
+  color: var(--mint);
+  box-shadow:
+    inset 0 0 0 0.14rem #265459,
+    inset 0 -0.38rem #0a262e;
+  min-width: 0;
+}
+.lab .tapBit[aria-pressed='true'],
+.pinFocus[aria-pressed='true'],
+.lab .omit {
+  color: #07202a;
+  background: var(--mint);
+  box-shadow: inset 0 -0.4rem #49ad95;
+  text-shadow: none;
+}
+.lab .tapBit[aria-pressed='true']:hover,
+.lab .omit:hover,
+.lab .pinFocus[aria-pressed='true']:hover {
+  color: #06171b;
+}
+.lab button:disabled {
+  opacity: 0.36;
+}
+.lab .tapBit .icon {
+  width: 3rem;
+}
+.hazLab,
+.fifoLab {
+  padding: 0 2rem;
+}
+.kMap {
+  display: grid;
+  grid-template-columns: 9rem repeat(4, 7.2rem);
+  grid-template-rows: 4rem repeat(4, 6.2rem);
+  gap: 1.42rem;
+  align-items: center;
+  text-align: center;
+}
+.kMap small {
+  font-size: 2rem;
+  color: var(--quiet);
+}
+.kmCell {
+  position: relative;
+  background: #0d282f;
+  color: #699392;
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+.kmCell.active {
+  color: var(--white);
+  background: #164944;
+}
+.kmCell.covered {
+  color: var(--mint);
+  box-shadow: inset 0 0 0 0.3rem currentColor;
+}
+.kmCell.error {
+  color: #ffb394;
+  background: #592e25;
+}
+.faultEdge {
+  position: absolute;
+  background: var(--gold);
+  box-shadow: 0 0 0.65rem #ed9d4177;
+}
+.side0,
+.side2 {
+  left: 46%;
+  width: 0.55rem;
+  height: 1.2rem;
+}
+.side1,
+.side3 {
+  top: 46%;
+  height: 0.55rem;
+  width: 1.2rem;
+}
+.side0 {
+  bottom: 97%;
+}
+.side2 {
+  top: 97%;
+}
+.side1 {
+  left: 97%;
+}
+.side3 {
+  right: 97%;
+}
+.patches {
+  flex: 1;
+  display: grid;
+  gap: 1.35rem;
+}
+.patchLine {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  text-align: center;
+  gap: 1rem;
+  align-items: center;
+  min-height: 6.55rem;
+}
+.patchLine.axes {
+  min-height: 3rem;
+}
+.pinFocus {
+  background: transparent;
+  box-shadow: inset 0 0 0 0.15rem var(--line);
+  color: var(--quiet);
+}
+.hazCount,
+.readStats,
+.stats,
+.prober {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hazCount {
+  justify-content: space-evenly;
+  padding-top: 1.5rem;
+  border-top: 0.16rem dashed var(--line);
+  margin-top: 0.5rem;
+}
+.staLab,
+.senseLab,
+.marchLab {
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 0;
+}
+.clocks,
+.senses {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  justify-content: center;
+  width: 100%;
+}
+.labStep {
+  display: flex;
+  gap: 1.4rem;
+  align-items: center;
+}
+.labStep > div {
+  display: flex;
+  align-items: center;
+  height: 5.3rem;
+}
+.labStep button,
+.prober button {
+  width: 5.3rem;
+}
+.labStep button .icon,
+.prober button .icon {
+  width: 2.65rem;
+}
+.labStep b {
+  min-width: 12.8rem;
+  text-align: center;
+  font-size: 3rem;
+  color: var(--paper);
+}
+.labStep small {
+  color: var(--quiet);
+  font-size: 2.2rem;
+}
+.slackTable,
+.eye,
+.marchGrid {
+  width: 100%;
+}
+.slackRow,
+.eyeRow,
+.marchLine,
+.encRow,
+.probeRow {
+  display: grid;
+  align-items: center;
+  text-align: center;
+}
+.slackRow {
+  grid-template-columns: 1.4fr repeat(3, 1fr) 1.13fr 1.13fr 1fr;
+  height: 5.3rem;
+  border-top: 0.15rem solid #23494d;
+}
+.slackRow.axes,
+.eyeRow.axes {
+  border-top: 0;
+  height: 4.1rem;
+}
+.slackRow b,
+.eyeRow b {
+  background: #0c3132;
+  display: grid;
+  place-items: center;
+  margin: 0 0.55rem;
+  height: 84%;
+}
+.slackRow b.gold,
+.eyeRow b.gold {
+  background: #412e22;
+}
+.slackRow .tapBit {
+  font-size: 2.35rem;
+  margin: 0 0.8rem;
+  height: 84%;
+}
+.readStats {
+  width: 94%;
+  padding: 1.1rem 0;
+  color: var(--quiet);
+  border-bottom: 0.16rem dashed var(--line);
+  font-size: 2.6rem;
+}
+.senses {
+  justify-content: space-between;
+  gap: 1rem;
+}
+.senses .labStep {
+  gap: 0.7rem;
+}
+.eyeRow {
+  height: 7.7rem;
+  grid-template-columns: 8% 48% 22% 22%;
+}
+.window {
+  padding: 0.5rem 2rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.scopeBar {
+  height: 2rem;
+  position: relative;
+  background: repeating-linear-gradient(90deg, #1c4243 0 0.12rem, transparent 0.12rem 8.3333%), #0d2c32;
+  border-inline: 0.15rem solid #386661;
+}
+.scopeBar i {
+  position: absolute;
+  top: 20%;
+  height: 60%;
+  background: #57cdab;
+  min-width: 0.3rem;
+}
+.scopeBar b {
+  position: absolute;
+  top: -0.42rem;
+  height: 2.84rem;
+  width: 0.34rem;
+  background: var(--gold);
+  box-shadow: 0 0 0.55rem #ffc248bd;
+  margin: 0;
+  translate: -50% 0;
+}
+.window small {
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+.marchGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4rem;
+}
+.marchLine {
+  grid-template-columns: 3rem 1.1fr 1fr 0.65fr 1fr;
+  gap: 1.2rem;
+  height: 6.6rem;
+  padding: 0.4rem 0;
+}
+.marchLine.axes,
+.logLine.axes {
+  height: 4rem;
+}
+.marchLine b {
+  color: var(--paper);
+}
+.logLine {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  height: 4.4rem;
+  font-size: 2.52rem;
+  padding: 0 1.4rem;
+  gap: 0.6rem;
+}
+.logLine:nth-child(even) {
+  background: #0b272d;
+}
+.logLine[aria-pressed='true'] {
+  box-shadow: inset 0.42rem 0 var(--mint);
+  background: #133e40;
+}
+.encoder {
+  width: 50%;
+}
+.encRow {
+  grid-template-columns: 0.9fr repeat(4, 1fr) 1.36fr;
+  gap: 0.83rem;
+  height: 6.95rem;
+  padding: 0.4rem 0;
+}
+.encRow.axes {
+  height: 4.5rem;
+}
+.encRow button:last-child {
+  font-size: 2.4rem;
+}
+.encRow button:last-child[aria-pressed='true'] {
+  background: var(--gold);
+  box-shadow: inset 0 -0.4rem #cb8f4b;
+}
+.fifoLog {
+  flex: 1;
+}
+.probeRow {
+  grid-template-columns: 22% 39% 39%;
+  height: 4.65rem;
+  background: #10333358;
+}
+.probeRow.axes {
+  height: 4rem;
+}
+.probeRow b,
+.probeRow:not(.axes) span:last-child {
+  letter-spacing: 0.4rem;
+}
+.stats {
+  margin: 1.1rem 0;
+  font-size: 2.5rem;
+}
+.prober {
+  margin-top: 1.5rem;
+  padding-top: 1.3rem;
+  border-top: 0.18rem dashed var(--line);
+  height: 7.8rem;
+  font-size: 2.5rem;
+  color: var(--quiet);
+}
+.traceRead {
+  display: flex;
+  flex: 1;
+  justify-content: space-evenly;
+}
+.traceRead span {
+  display: grid;
+  align-content: center;
+  text-align: center;
+  line-height: 1.08;
+  font-size: 2.1rem;
+}
+.traceRead b {
+  color: var(--paper);
+  font-size: 2.65rem;
+}
+.traceRead .gold {
+  color: var(--gold);
+}
+.traceRead .mint {
+  color: var(--mint);
+}
+@media (min-aspect-ratio: 11/10) and (min-width: 731px) {
+  .desk:has(.lab) .manual {
+    width: 100rem;
+    max-height: 90dvh;
+    font-size: 2.54rem;
+    line-height: 1.4;
+  }
+}
+@media (max-aspect-ratio: 11/10), (max-width: 730px) and (max-aspect-ratio: 6/5) {
+  .intro .topic {
+    max-width: 23.5rem;
+    font-size: 2.2rem;
+    line-height: 1.05;
+    white-space: normal;
+    word-break: keep-all;
+    text-wrap: balance;
+    padding-left: 1rem;
+  }
+  .counter {
+    gap: 1rem;
+    height: 4.2rem;
+  }
+  .quick {
+    font-size: 2.85rem;
+    min-height: 5rem;
+  }
+  .archive .catalog button {
+    padding-block: 2rem;
+  }
+  .archive .catalog button em {
+    font-size: 2.15rem;
+  }
+  .chapters button {
+    min-height: 7rem;
+  }
+  .lab {
+    font-size: 3.1rem;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .lab label,
+  .lab .axes,
+  .labNote {
+    font-size: 2.55rem;
+  }
+  .hazLab,
+  .fifoLab {
+    padding: 0;
+    flex-direction: column;
+  }
+  .kMap {
+    grid-template-columns: 9rem repeat(4, 8rem);
+    grid-template-rows: 3.1rem repeat(4, 4.5rem);
+    gap: 1.3rem;
+  }
+  .patches {
+    width: 92%;
+    flex: none;
+    gap: 0.6rem;
+  }
+  .patchLine {
+    min-height: 5.85rem;
+  }
+  .patchLine.axes {
+    min-height: 2.8rem;
+  }
+  .hazCount {
+    padding-top: 0.6rem;
+    margin: 0;
+  }
+  .labStep {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .labStep > div {
+    height: 6.8rem;
+  }
+  .labStep b {
+    min-width: 12rem;
+  }
+  .labStep button,
+  .prober button {
+    width: 6.5rem;
+  }
+  .slackRow {
+    height: 7.75rem;
+    grid-template-columns: 1.35fr repeat(3, 1fr) 1.12fr 1.12fr 1.05fr;
+    font-size: 2.85rem;
+  }
+  .slackRow .tapBit,
+  .slackRow b,
+  .eyeRow b {
+    margin: 0 0.15rem;
+    height: 85%;
+  }
+  .lab .slackRow label {
+    font-size: 2.3rem;
+  }
+  .senses {
+    gap: 1.2rem;
+  }
+  .senses .labStep {
+    flex: 1;
+  }
+  .senses .labStep > div {
+    width: 100%;
+  }
+  .senses .labStep b {
+    min-width: 6.4rem;
+    width: 100%;
+  }
+  .senses .labStep button {
+    width: 5.6rem;
+    flex-shrink: 0;
+  }
+  .senses .labStep small {
+    display: block;
+    line-height: 0.9;
+  }
+  .readStats {
+    width: 100%;
+    padding: 1.8rem 0.5rem;
+    font-size: 2.72rem;
+  }
+  .eyeRow {
+    height: 11rem;
+    grid-template-columns: 7% 45% 24% 24%;
+  }
+  .eyeRow.axes {
+    font-size: 2.36rem;
+    height: 4.7rem;
+  }
+  .eyeRow .window {
+    padding: 0.6rem 1.3rem;
+    gap: 1.6rem;
+  }
+  .eyeRow .window small {
+    font-size: 2.55rem;
+  }
+  .eyeRow > .mint,
+  .eyeRow > .gold {
+    height: 72%;
+  }
+  .marchLab {
+    gap: 1rem;
+  }
+  .marchGrid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .marchLine {
+    height: 6rem;
+    gap: 0.8rem;
+    padding: 0.25rem 0;
+  }
+  .marchLine.axes,
+  .logLine.axes {
+    height: 3.3rem;
+  }
+  .logLine {
+    height: 4.16rem;
+    font-size: 2.76rem;
+    padding: 0 4rem;
+  }
+  .encoder,
+  .fifoLog {
+    flex: none;
+    width: 94%;
+  }
+  .encRow {
+    height: 6.2rem;
+  }
+  .encRow.axes {
+    height: 3.4rem;
+  }
+  .probeRow,
+  .probeRow.axes {
+    height: 3.8rem;
+  }
+  .stats {
+    margin: 0.6rem 0;
+    font-size: 2.85rem;
+  }
+  .prober {
+    font-size: 2.85rem;
+    height: 7.1rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+  }
+  .traceRead b {
+    font-size: 2.85rem;
+  }
+  .glass:has(.lab) .intro {
+    padding-block: 2.4rem 1.8rem;
+  }
+  .glass:has(.lab) .manualBtn {
+    top: 1.5rem;
+  }
+  .glass:has(.lab) h1 {
+    font-size: 5.15rem;
+    margin: 0.9rem 0;
+  }
+  .glass:has(.lab) .intro p {
+    margin-top: 0;
+  }
+  .glass:has(.lab) .board {
+    padding-block: 0.5rem;
+  }
+  .glass:has(.lab) {
+    grid-template-rows: auto minmax(0, 1fr) 17.4rem;
+  }
+  .desk:has(.lab) {
+    min-height: 125rem;
+  }
+  .marchLab {
+    gap: 0.65rem;
+  }
+  .marchGrid {
+    gap: 0.7rem;
+  }
+  .marchLine {
+    height: 5.7rem;
+  }
+  .marchLine.axes,
+  .logLine.axes {
+    height: 3.1rem;
+  }
+  .logLine {
+    height: 4.1rem;
+  }
+}
