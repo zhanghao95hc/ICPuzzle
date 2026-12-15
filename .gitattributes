@@ -1,0 +1,4 @@
+* text=auto
+*.cmd text eol=crlf
+*.png binary
+硅基夜班.html binary

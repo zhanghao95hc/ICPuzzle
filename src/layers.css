@@ -1,0 +1,236 @@
+.layer {
+  position: fixed;
+  top: calc(50dvh - 3.4rem);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  border: 0.28rem solid #63c4a5;
+  background: #081e26;
+  color: var(--white);
+  width: 86rem;
+  max-width: 94vw;
+  max-height: min(62rem, 90dvh);
+  overflow: auto;
+  scrollbar-color: #39796a #06191f;
+  font: 2.76rem/1.42 var(--pixel);
+  box-shadow:
+    0 0 0 0.6rem #071719,
+    0 0 5rem #000a,
+    inset 0 0 0 0.48rem #143f40;
+}
+.layer::backdrop {
+  background: #020416a3;
+}
+.layer[open] {
+  animation: reveal 0.17s ease-out both;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 0.8rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+.sheet {
+  padding: 2.6rem 3.8rem 3.1rem;
+}
+.sheetHead,
+.sheetHead h2,
+.actions,
+.archiveFoot,
+.receipt,
+.report,
+.ending,
+.meter,
+.meter span,
+.catalog button {
+  display: flex;
+  align-items: center;
+}
+.sheetHead {
+  justify-content: space-between;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 0.2rem dashed var(--line);
+}
+.sheetHead h2 {
+  gap: 1.5rem;
+  font-size: 3.8rem;
+  line-height: 1.2;
+  color: var(--paper);
+  letter-spacing: 0.1rem;
+}
+.sheetHead .icon {
+  color: var(--mint);
+}
+.close {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+.sheet p {
+  margin: 1.2rem 0;
+}
+.sheet .note,
+.sheet .message {
+  white-space: pre-line;
+  background: #103431;
+  padding: 1.6rem 2rem;
+  color: #a4ffd6;
+  border-left: 0.48rem solid var(--mint);
+}
+.sheet ol {
+  list-style: decimal-leading-zero;
+  margin: 1.8rem 0 2.6rem;
+  padding-left: 4.8rem;
+}
+.sheet li {
+  padding-left: 0.8rem;
+  margin-bottom: 1rem;
+}
+.sheet li::marker,
+.kicker,
+.clue strong {
+  color: var(--gold);
+}
+.sheet > .primary {
+  display: flex;
+  margin: 2rem 0 0 auto;
+}
+.actions {
+  justify-content: flex-end;
+  gap: 4rem;
+  margin-top: 2.6rem;
+}
+.clue {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+.meter {
+  justify-content: center;
+  gap: 4rem;
+  color: var(--mint);
+  margin: 3rem 0;
+}
+.meter span {
+  gap: 1.8rem;
+}
+.meter b {
+  letter-spacing: 0.4rem;
+  font-size: 4.2rem;
+  color: var(--gold);
+}
+.catalog button {
+  width: 100%;
+  padding: 1.3rem 1rem;
+  font-size: 3rem;
+  gap: 2rem;
+  border-bottom: 0.15rem solid #22514e;
+}
+.catalog button:disabled {
+  color: #70918d;
+}
+.catalog button[aria-current='true'] {
+  color: var(--mint);
+  background: #123539;
+}
+.catalog span {
+  flex: 1;
+  text-align: left;
+}
+.catalog button em {
+  font-size: 2.55rem;
+  letter-spacing: 0.14rem;
+  color: var(--gold);
+}
+.catalog b,
+.catalog .icon {
+  color: var(--mint);
+}
+.catalog button:disabled :is(b, .icon) {
+  color: inherit;
+}
+.archiveFoot {
+  justify-content: space-between;
+  color: var(--quiet);
+  font-size: 2.4rem;
+  margin-top: 2.55rem;
+}
+.textlink {
+  color: var(--mint);
+  gap: 0.5rem;
+}
+.report,
+.ending {
+  gap: 3.85rem;
+}
+.report .chip,
+.ending .chip {
+  width: 16.5rem;
+  height: 16.8rem;
+}
+.receipt {
+  gap: 1.5rem;
+  color: var(--quiet);
+  border-top: 0.16rem dashed var(--line);
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+}
+.receipt b {
+  margin-left: auto;
+  letter-spacing: 0.65rem;
+  color: var(--gold);
+  font-size: 3.4rem;
+}
+.photo {
+  display: grid;
+  grid-template-columns: repeat(8, 1.95rem);
+  grid-auto-rows: 1.95rem;
+  gap: 0.16rem;
+  flex-shrink: 0;
+}
+.photo i {
+  background: #113539;
+}
+.photo .ink {
+  background: #ff878f;
+  box-shadow: 0 0 1rem #ff858a60;
+}
+.armed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+.armed .chip {
+  margin-bottom: 1.5rem;
+}
+.armed h2 {
+  font-size: 5rem;
+  color: var(--paper);
+  margin-bottom: 1.3rem;
+}
+.armed .textlink {
+  font-size: 2.55rem;
+  margin-top: 2.5rem;
+  color: var(--quiet);
+}
+.layer.end {
+  width: 94rem;
+}
+.signoff {
+  margin-top: 1.5rem;
+  color: var(--mint);
+  border-top: 0.2rem dashed var(--line);
+  padding-top: 1.7rem;
+}
+.ending > div:last-child {
+  flex: 1;
+}
